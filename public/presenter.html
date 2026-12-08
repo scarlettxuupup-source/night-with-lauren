@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter Dashboard · A Night with Lauren</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#FBF6EE; --cream-2:#F3EADC; --paper:#FFFDF9; --navy:#1B2A4A; --navy-3:#6A7591; --cran:#B3123B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--navy); font: 400 20px/1.4 "DM Sans", system-ui, sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1500px; margin: 0 auto; padding: 28px 36px 36px; display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto auto 1fr; gap: 24px; min-height: 100vh; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  h1 { font: 700 clamp(30px, 3.4vw, 48px)/1.05 "Fraunces", Georgia, serif; margin: 0; }
+  h1 small { display: block; font: 700 14px "DM Sans", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--cran); margin-bottom: 6px; }
+  .status { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; padding: 10px 18px; border-radius: 999px; background: var(--paper); border: 2px solid var(--cream-2); }
+  .status i { width: 14px; height: 14px; border-radius: 50%; background: #C9B9A0; }
+  .status.live i { background: #2E9E5B; animation: pulse 2s infinite; }
+  .status.down { color: var(--cran); border-color: #F2C9D3; } .status.down i { background: var(--cran); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(46,158,91,.5); } 70% { box-shadow: 0 0 0 12px rgba(46,158,91,0); } 100% { box-shadow: 0 0 0 0 rgba(46,158,91,0); } }
+  .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; grid-column: 1; }
+  .tile { background: var(--paper); border-radius: 22px; padding: 22px 26px; box-shadow: 0 10px 30px rgba(27,42,74,.07); }
+  .tile strong { display: block; font: 700 clamp(56px, 6vw, 96px)/1 "Fraunces", Georgia, serif; font-variant-numeric: tabular-nums; }
+  .tile span { font-size: 18px; color: var(--navy-3); font-weight: 500; }
+  .tile strong.bump { animation: bump .6s ease; }
+  @keyframes bump { 40% { transform: scale(1.08); color: var(--cran); } }
+  .qr { grid-column: 2; grid-row: 2 / span 2; background: var(--paper); border-radius: 22px; padding: 22px; text-align: center; box-shadow: 0 10px 30px rgba(27,42,74,.07); align-self: start; }
+  .qr img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .qr p { margin: 12px 0 0; font-size: 16px; font-weight: 700; word-break: break-all; }
+  .qr small { display: block; color: var(--navy-3); font-size: 14px; margin-top: 6px; font-weight: 400; }
+  .panels { grid-column: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .panel { background: var(--paper); border-radius: 22px; padding: 24px 26px; box-shadow: 0 10px 30px rgba(27,42,74,.07); }
+  .panel h2 { font: 600 28px "Fraunces", Georgia, serif; margin: 0 0 4px; }
+  .panel .sub { font-size: 15px; color: var(--navy-3); margin: 0 0 18px; }
+  .bar { margin-bottom: 16px; }
+  .bar-top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 21px; margin-bottom: 6px; }
+  .bar-top span:last-child { font-variant-numeric: tabular-nums; font-size: 19px; }
+  .bar-top b { font-size: 24px; }
+  .track { height: 30px; background: var(--cream-2); border-radius: 14px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--c); border-radius: 14px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .unavailable .fill { width: 0 !important; }
+  .note { font-size: 14px; color: var(--navy-3); margin: 6px 0 0; }
+  .empty { font-size: 16px; color: var(--navy-3); }
+  @media (max-width: 1000px) { .wrap { grid-template-columns: 1fr; } .qr { grid-column: 1; grid-row: auto; max-width: 320px; } .panels { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><small>Presenter dashboard · live audience</small>A Night with Lauren</h1>
+    <div class="status" id="status" role="status" aria-live="polite"><i aria-hidden="true"></i><span>Connecting…</span></div>
+  </header>
+  <section class="totals" aria-label="Totals">
+    <div class="tile"><strong data-stat="joined">–</strong><span>Total joined</span></div>
+    <div class="tile"><strong data-stat="online">–</strong><span>Online now</span></div>
+    <div class="tile"><strong data-stat="completed">–</strong><span>Completed journeys</span></div>
+  </section>
+  <aside class="qr" aria-label="Join link">
+    <img src="qr.png" alt="QR code linking to the participant website">
+    <p id="joinUrl"></p>
+    <small>Scan to join anonymously. 21+ only.</small>
+  </aside>
+  <section class="panels">
+    <div class="panel">
+      <h2>Flavor Match Distribution</h2>
+      <p class="sub">Submitted journey results, one per anonymous participant</p>
+      <div id="flavors"></div>
+    </div>
+    <div class="panel">
+      <h2>Final Activation Vote</h2>
+      <p class="sub">Which activation would you most like to bring to life?</p>
+      <div id="votes"></div>
+      <p class="note">Live audience engagement feedback. Not representative consumer research.</p>
+    </div>
+  </section>
+</div>
+<script type="module">
+  import { initLive, onLive } from "./js/live.js";
+  import { PARTICIPANT_URL } from "./js/config.js";
+  const url = PARTICIPANT_URL || location.origin + "/";
+  document.getElementById("joinUrl").textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const F = [["cranberry","Cranberry · The Classic Connector","#B3123B"],["grape","Cran-Grape · The Curious Explorer","#6B4A8E"],["pineapple","Cran-Pineapple · The Energy Starter","#E0A526"],["raspberry","Cran-Raspberry · The Cozy Host","#C93A6B"]];
+  const V = [["spotify","Spotify Activation","#1DB954"],["ubereats","Uber Eats Activation","#1B2A4A"],["creators","Creators Activation","#C93A6B"]];
+  function build(id, rows) { document.getElementById(id).innerHTML = rows.map(([k, n, c]) => `<div class="bar" data-k="${k}"><div class="bar-top"><span>${n}</span><span><b>–</b></span></div><div class="track"><div class="fill" style="--c:${c}"></div></div></div>`).join(""); }
+  build("flavors", F); build("votes", V);
+  function fill(id, rows, counts, live) {
+    const host = document.getElementById(id); host.classList.toggle("unavailable", !live);
+    const total = live ? rows.reduce((a, [k]) => a + (counts[k] || 0), 0) : 0;
+    rows.forEach(([k]) => {
+      const el = host.querySelector(`[data-k="${k}"]`), n = live ? counts[k] || 0 : 0, pct = total ? Math.round(n / total * 100) : 0;
+      el.querySelector(".fill").style.width = pct + "%";
+      el.querySelector(".bar-top span:last-child").innerHTML = live ? `<b>${n}</b> · ${pct}%` : "–";
+    });
+  }
+  const prev = {};
+  onLive((s) => {
+    const live = s.status === "live";
+    const st = document.getElementById("status");
+    st.className = "status " + (live ? "live" : s.status === "unavailable" ? "down" : "");
+    st.querySelector("span").textContent = live ? "Live · connected" : s.status === "connecting" ? "Connecting…" : "Live results unavailable";
+    document.querySelectorAll("[data-stat]").forEach((el) => {
+      const k = el.dataset.stat, v = live ? (k === "online" ? s.online : s.stats[k]) : null;
+      el.textContent = v == null ? "–" : v;
+      if (v != null && prev[k] != null && v !== prev[k]) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+      prev[k] = v;
+    });
+    fill("flavors", F, live ? s.stats.flavors : {}, live);
+    fill("votes", V, live ? s.stats.votes : {}, live);
+  });
+  initLive();
+</script>
+</body>
+</html>

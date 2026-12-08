@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Night with Lauren</title>
+<meta name="description" content="Step into the life of a Social Sipper. An interactive story for the Absolut × Ocean Spray RTD Cocktails communications strategy (ADV 307, Syracuse University Newhouse).">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='18' y='8' width='28' height='48' rx='7' fill='%23B3123B'/%3E%3Crect x='18' y='24' width='28' height='14' fill='%23FBF6EE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/slides.css">
+</head>
+<body class="gated">
+<a class="skip" href="#ch-meet">Skip to the story</a>
+
+<!-- ============ PERSISTENT NAVIGATION ============ -->
+<header class="topbar" id="topbar" aria-label="Story chapters">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="A Night with Lauren, back to start">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M7 9.5h10M7 14.5h10"/></svg>
+      <span>A Night with Lauren</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="chapterNav">
+      <span class="mt-label" id="menuLabel">Chapters</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <nav id="chapterNav" class="chapters" aria-label="Chapters">
+      <ol>
+        <li><a href="#ch-meet" data-nav="meet"><b>1</b><span>Meet the Social Sipper</span><small>pp. 5–10</small></a></li>
+        <li><a href="#ch-measure" data-nav="measure"><b>2</b><span>Measurement Plan</span><small>p. 11</small></a></li>
+        <li><a href="#ch-comms" data-nav="comms"><b>3</b><span>Communications Strategy</span><small>pp. 12–13</small></a></li>
+        <li class="has-sub">
+          <a href="#ch-activation" data-nav="activation"><b>4</b><span>Activation Ideas</span><small>pp. 14–20</small></a>
+          <ul class="sub">
+            <li><a href="#act-spotify" data-nav="spotify">Spotify Activation <small>pp. 14–15</small></a></li>
+            <li><a href="#act-ubereats" data-nav="ubereats">Uber Eats Activation <small>pp. 16–17</small></a></li>
+            <li><a href="#act-creators" data-nav="creators">Creators Activation <small>pp. 18–20</small></a></li>
+          </ul>
+        </li>
+        <li><a href="#ch-conclusion" data-nav="conclusion"><b>5</b><span>Conclusion</span><small>p. 21</small></a></li>
+      </ol>
+    </nav>
+    <button class="choices-pill" id="choicesPill" type="button" aria-describedby="choicesHelp">
+      <span class="cp-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span id="choicesPillText">0 choices</span>
+    </button>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Your journey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+    <span data-seg="meet"></span><span data-seg="measure"></span><span data-seg="comms"></span><span data-seg="spotify"></span><span data-seg="ubereats"></span><span data-seg="creators"></span><span data-seg="conclusion"></span>
+  </div>
+  <p id="choicesHelp" class="sr-only">Your choices shape your flavor match. Make at least three to unlock your reveal.</p>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<section id="home" class="home" aria-labelledby="homeTitle">
+  <div class="home-copy">
+    <p class="eyebrow">Absolut × Ocean Spray RTD Cocktails · ADV 307</p>
+    <h1 id="homeTitle">A Night with Lauren</h1>
+    <p class="lede">Step into the life of a Social Sipper.</p>
+    <button class="btn btn-primary btn-lg" id="startBtn" type="button">Start Your Journey <span aria-hidden="true">→</span></button>
+    <button class="btn btn-ghost" id="continueBtn" type="button" hidden>Continue where you left off <span aria-hidden="true">↓</span></button>
+
+    <div class="live-strip" aria-live="polite">
+      <div class="ls-item"><strong data-stat="joined">–</strong><span>sessions joined</span></div>
+      <div class="ls-item"><strong data-stat="online">–</strong><span>connected now</span></div>
+      <div class="ls-item"><strong data-stat="completed">–</strong><span>journeys completed</span></div>
+      <p class="live-status" data-live-status>Connecting to the live room…</p>
+    </div>
+    <p class="fineprint">Participation is anonymous. We don't ask for your name, email or location. Only combined audience totals are shown on screen. For adults 21+.</p>
+  </div>
+
+  <figure class="home-art" aria-label="Illustration: Lauren walks into her apartment and her phone lights up with a message from friends.">
+    <svg viewBox="0 0 800 520" class="scene hero-scene" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D7CB"/><stop offset="1" stop-color="#EDE6F1"/></linearGradient>
+      </defs>
+      <!-- floor -->
+      <path class="ink" d="M20 450 C 220 446, 560 454, 780 449"/>
+      <!-- window -->
+      <rect x="70" y="80" width="190" height="210" rx="6" fill="url(#dusk)" class="ink"/>
+      <path class="ink thin" d="M165 80 v210 M70 185 h190"/>
+      <path class="ink thin" fill="#E4DCEA" d="M74 290 v-50 h22 v-26 h18 v40 h16 v-62 h26 v48 h14 v-30 h24 v44 h18 v-22 h22 v58 z"/>
+      <circle cx="225" cy="120" r="14" fill="#FBF6EE" class="ink thin"/>
+      <!-- lamp -->
+      <path class="ink" d="M330 450 v-150 M305 300 h50 l-12 -46 h-26 z"/>
+      <path class="glow" d="M300 305 L360 305 L390 440 L270 440 Z"/>
+      <!-- plant -->
+      <path class="ink" d="M500 450 v-40 h40 v40"/><path class="ink thin leaf" d="M520 410 c-20 -30 -10 -60 0 -70 c10 10 20 40 0 70 M520 410 c-30 -10 -40 -30 -38 -44 M520 410 c30 -10 38 -30 36 -42"/>
+      <!-- door -->
+      <rect x="590" y="160" width="130" height="290" class="ink" fill="#F1E7D8"/>
+      <g class="door-panel"><rect x="590" y="160" width="130" height="290" fill="#E7D8C2" class="ink"/><circle cx="700" cy="310" r="5" class="ink"/></g>
+      <!-- Lauren -->
+      <g transform="translate(400 450)"><g class="walker"><g data-lauren></g></g></g>
+      <!-- message bubble -->
+      <g class="msg-bubble" transform="translate(430 190)">
+        <g class="msg-inner">
+          <rect x="0" y="0" width="250" height="78" rx="18" fill="#fff" class="ink"/>
+          <path d="M28 78 l-8 16 l22 -16" fill="#fff" class="ink"/>
+          <text x="18" y="27" class="svg-small">Group chat · now</text>
+          <text x="18" y="52" class="svg-msg">We're coming over tonight!</text>
+          <text x="18" y="70" class="svg-msg2">8pm? Your place 🎉</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+</section>
+
+<!-- ============ STORY ============ -->
+<div id="story" class="story">
+
+<!-- ===== 1. MEET THE SOCIAL SIPPER ===== -->
+<section id="ch-meet" class="chapter" data-chapter="meet" aria-labelledby="meetTitle">
+  <header class="chapter-head has-slides" data-reveal>
+    <div class="ch-text">
+    <p class="chapter-num">Chapter 1 · Presentation pp. 5–10</p>
+    <h2 id="meetTitle">Meet the Social Sipper</h2>
+    <p class="chapter-lede">This is Lauren. She's 22, lives in the city, and loves music, food and drink, and finding something new before everyone else does. Tonight her friends are coming over, and she wants to bring something everyone will enjoy.</p>
+  </div>
+    <div class="slide-ref" data-slides="meet"></div>
+  </header>
+
+  <div class="apartment" data-reveal>
+    <div class="apt-art">
+      <svg viewBox="0 0 1000 560" class="scene apt-scene" role="group" aria-label="Lauren's apartment. Tap an object to explore.">
+        <defs>
+          <linearGradient id="dusk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D7CB"/><stop offset="1" stop-color="#E9E4F0"/></linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1000" height="480" fill="#FBF6EE"/>
+        <rect x="0" y="480" width="1000" height="80" fill="#F3EADC"/>
+        <path class="ink" d="M0 480 C 300 476, 700 484, 1000 479"/>
+
+        <!-- decor variants (shown after a choice) -->
+        <g class="decor decor-classic" aria-hidden="true">
+          <path class="ink thin" d="M300 40 Q 480 110 640 50 Q 800 110 980 40"/>
+          <g class="bulbs"><circle cx="340" cy="62" r="7"/><circle cx="390" cy="80" r="7"/><circle cx="440" cy="88" r="7"/><circle cx="490" cy="86" r="7"/><circle cx="540" cy="76" r="7"/><circle cx="590" cy="62" r="7"/><circle cx="690" cy="66" r="7"/><circle cx="740" cy="80" r="7"/><circle cx="790" cy="88" r="7"/><circle cx="840" cy="84" r="7"/><circle cx="890" cy="72" r="7"/><circle cx="940" cy="56" r="7"/></g>
+        </g>
+        <g class="decor decor-curious" aria-hidden="true">
+          <path class="ink thin" d="M300 40 Q 640 100 980 40"/>
+          <g class="flags"><path d="M330 47 l14 34 l14 -30z" fill="#6B4A8E"/><path d="M390 58 l10 36 l18 -30z" fill="#E0A526"/><path d="M455 66 h28 v30 z" fill="#C93A6B"/><path d="M520 70 l14 34 l14 -34z" fill="#6B4A8E"/><circle cx="600" cy="88" r="15" fill="#E0A526"/><path d="M660 70 l14 34 l14 -34z" fill="#B3123B"/><path d="M730 66 h28 v30 z" fill="#6B4A8E"/><path d="M800 58 l10 36 l18 -30z" fill="#C93A6B"/><path d="M870 50 l14 34 l14 -30z" fill="#E0A526"/></g>
+          <g transform="translate(560 150)"><rect x="0" y="0" width="150" height="34" rx="6" fill="#fff" class="ink thin"/><text x="75" y="23" text-anchor="middle" class="svg-small">tonight's theme: ???</text></g>
+        </g>
+        <g class="decor decor-energetic" aria-hidden="true">
+          <path class="ink thin" d="M640 0 v52"/>
+          <g class="disco"><circle cx="640" cy="80" r="28" fill="#E9E4F0" class="ink"/><path class="ink thin" d="M612 80 h56 M640 52 v56 M618 64 h44 M618 96 h44 M628 55 q-10 25 0 50 M652 55 q10 25 0 50"/></g>
+          <g class="balloons">
+            <path class="ink thin" d="M360 230 q10 60 -5 120 M392 210 q-8 70 0 140"/>
+            <ellipse cx="360" cy="200" rx="26" ry="32" fill="#E0A526" class="ink thin"/><ellipse cx="398" cy="180" rx="26" ry="32" fill="#C93A6B" class="ink thin"/>
+            <path class="ink thin" d="M918 230 q-8 60 6 120 M950 210 q6 70 -2 140"/>
+            <ellipse cx="918" cy="200" rx="26" ry="32" fill="#B3123B" class="ink thin"/><ellipse cx="952" cy="180" rx="24" ry="30" fill="#E0A526" class="ink thin"/>
+          </g>
+          <g class="sparkles"><path d="M560 60 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/><path d="M730 120 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/></g>
+        </g>
+        <g class="decor decor-relaxed" aria-hidden="true">
+          <path d="M520 382 q100 -26 210 6 l-10 60 q-90 -20 -190 0 z" fill="#F2D3DE" class="ink thin"/>
+          <g class="candles"><rect x="580" y="404" width="14" height="26" fill="#fff" class="ink thin"/><rect x="606" y="398" width="14" height="32" fill="#fff" class="ink thin"/><rect x="632" y="408" width="14" height="22" fill="#fff" class="ink thin"/>
+            <path class="flame" d="M587 400 q-6 -8 0 -16 q6 8 0 16z"/><path class="flame" d="M613 394 q-6 -8 0 -16 q6 8 0 16z"/><path class="flame" d="M639 404 q-6 -8 0 -16 q6 8 0 16z"/></g>
+          <ellipse cx="470" cy="478" rx="44" ry="12" fill="#E9E4F0" class="ink thin"/><ellipse cx="770" cy="478" rx="40" ry="11" fill="#F6D7CB" class="ink thin"/>
+        </g>
+
+        <!-- window -->
+        <rect x="60" y="70" width="220" height="230" rx="6" fill="url(#dusk2)" class="ink"/>
+        <path class="ink thin" d="M170 70 v230 M60 185 h220"/>
+        <path class="ink thin" fill="#E0D8E8" d="M64 300 v-56 h22 v-28 h20 v44 h16 v-66 h28 v52 h14 v-32 h24 v46 h18 v-24 h22 v64 h20 v-40 h10 v40 z"/>
+        <circle cx="240" cy="112" r="15" fill="#FBF6EE" class="ink thin"/>
+
+        <!-- couch + table -->
+        <g class="couch">
+          <path class="ink" fill="#EFE3D0" d="M470 470 v-80 q0 -30 30 -30 h270 q30 0 30 30 v80 z"/>
+          <path class="ink" fill="#F6ECDD" d="M455 470 v-60 q0 -16 16 -16 h18 v76 z M815 470 v-60 q0 -16 -16 -16 h-18 v76 z"/>
+          <path class="ink thin" d="M490 430 h290 M635 430 v40"/>
+          <path class="ink" d="M482 470 v10 M788 470 v10"/>
+        </g>
+        <g class="table"><path class="ink" fill="#F6ECDD" d="M560 432 h150 v8 h-150 z"/><path class="ink" d="M572 440 v40 M698 440 v40"/></g>
+
+        <!-- ========== HOTSPOTS ========== -->
+        <!-- calendar -->
+        <g class="hotspot" data-object="calendar" tabindex="0" role="button" aria-label="Calendar">
+          <rect x="330" y="96" width="96" height="108" rx="6" fill="#fff" class="ink"/>
+          <rect x="330" y="96" width="96" height="26" rx="6" fill="#B3123B"/>
+          <path class="ink thin" d="M344 138 h68 M344 158 h68 M344 178 h68 M361 128 v66 M378 128 v66 M395 128 v66"/>
+          <circle cx="404" cy="168" r="11" fill="none" stroke="#B3123B" stroke-width="3"/>
+          <text x="378" y="115" text-anchor="middle" class="svg-cal">TONIGHT</text>
+          <g transform="translate(432 92)"><g class="hs-mark"><circle r="14"/><path d="M-6 0h12M0 -6v12"/></g></g>
+        </g>
+        <!-- speaker on shelf -->
+        <path class="ink" d="M820 262 h150"/>
+        <path class="ink thin" d="M930 262 v-30 h22 v30 M941 232 c-14 -20 -4 -36 0 -40 c6 6 14 22 0 40"/>
+        <g class="hotspot" data-object="speaker" tabindex="0" role="button" aria-label="Speaker">
+          <rect x="840" y="186" width="70" height="76" rx="12" fill="#fff" class="ink"/>
+          <circle cx="875" cy="236" r="16" class="ink thin" fill="#F3EADC"/><circle cx="875" cy="236" r="6" class="ink thin"/><circle cx="875" cy="204" r="6" class="ink thin"/>
+          <g class="notes"><path d="M920 190 v-22 l14 -4 v20"/><circle cx="917" cy="191" r="4"/><circle cx="931" cy="185" r="4"/></g>
+          <g transform="translate(836 182)"><g class="hs-mark"><circle r="14"/><path d="M-6 0h12M0 -6v12"/></g></g>
+        </g>
+        <!-- shopping bag -->
+        <g class="hotspot" data-object="bag" tabindex="0" role="button" aria-label="Shopping bag">
+          <path class="ink" fill="#EAD9BF" d="M340 478 l8 -78 h76 l8 78 z"/>
+          <path class="ink thin" d="M366 400 q0 -26 20 -26 q20 0 20 26"/>
+          <path class="ink thin" d="M356 420 h60"/>
+          <g transform="translate(436 396)"><g class="hs-mark"><circle r="14"/><path d="M-6 0h12M0 -6v12"/></g></g>
+        </g>
+        <!-- party box -->
+        <g class="hotspot" data-object="decor" tabindex="0" role="button" aria-label="Box of party decorations">
+          <path class="ink" fill="#F6ECDD" d="M850 478 v-56 h104 v56 z"/>
+          <path class="ink thin" d="M850 422 l-14 -16 h104 l14 16"/>
+          <path d="M872 408 q-6 -40 16 -56 M900 406 q10 -34 -6 -60 M926 408 q16 -30 6 -52" stroke="#C93A6B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="888" cy="350" r="5" fill="#E0A526"/><circle cx="932" cy="354" r="5" fill="#6B4A8E"/>
+          <g transform="translate(960 410)"><g class="hs-mark"><circle r="14"/><path d="M-6 0h12M0 -6v12"/></g></g>
+        </g>
+        <!-- Lauren with phone -->
+        <g transform="translate(190 480)">
+          <g class="hotspot lauren-spot" data-object="phone" tabindex="0" role="button" aria-label="Lauren's phone: new messages">
+            <rect x="-40" y="-215" width="90" height="220" fill="transparent"/>
+            <g data-lauren data-pose="phone"></g>
+            <g transform="translate(44 -150)"><g class="phone-ping"><circle r="9" fill="#B3123B"/><text y="4" text-anchor="middle" class="svg-badge">3</text></g></g>
+            <g transform="translate(58 -196)"><g class="hs-mark"><circle r="14"/><path d="M-6 0h12M0 -6v12"/></g></g>
+          </g>
+        </g>
+      </svg>
+      <p class="hint" id="aptHint"><span class="hint-dot" aria-hidden="true"></span> Tap the glowing objects to explore Lauren's evening. <span id="exploreCount">0 of 5 explored</span></p>
+    </div>
+
+    <aside class="story-panel" id="storyPanel" aria-live="polite" tabindex="-1">
+      <div class="sp-empty">
+        <p class="sp-kicker">5:42 pm · Lauren's apartment</p>
+        <p class="sp-text">Lauren just got home. Her phone keeps buzzing. Look around the room to see how she gets ready for tonight.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="persona-strip" data-reveal>
+    <div class="persona-quote">
+      <p class="q">“When I get together with friends, I like bringing something new that reflects my taste and that everyone can enjoy.”</p>
+      <p class="q-src">The Social Sipper, in their words (presentation p. 6)</p>
+    </div>
+    <div class="insight">
+      <p class="tag">Target insight</p>
+      <p>Social Sippers who find socializing hard let their drink help them make a great impression.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. MEASUREMENT PLAN ===== -->
+<section id="ch-measure" class="chapter chapter-short" data-chapter="measure" aria-labelledby="measureTitle">
+  <header class="chapter-head has-slides" data-reveal>
+    <div class="ch-text">
+    <p class="chapter-num">Chapter 2 · Presentation p. 11</p>
+    <h2 id="measureTitle">Measurement Plan</h2>
+    <p class="chapter-lede">For a night like Lauren's, here is what the campaign sets out to do.</p>
+  </div>
+    <div class="slide-ref" data-slides="measure"></div>
+  </header>
+  <ol class="objectives" data-reveal>
+    <li class="obj" style="--i:0">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><rect x="28" y="14" width="24" height="46" rx="6" class="ink" fill="#fff"/><path class="ink thin" d="M28 28 h24 M28 46 h24"/><path class="spark" d="M62 16 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z"/><path class="ink thin" d="M14 66 h52"/></svg>
+      <h3>Trial</h3>
+      <p>Drive product trial and first purchase.</p>
+    </li>
+    <li class="obj" style="--i:1">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><path class="ink" fill="#fff" d="M40 64 C 12 46, 10 26, 24 20 C 32 16, 38 22, 40 28 C 42 22, 48 16, 56 20 C 70 26, 68 46, 40 64 Z"/><path class="ink thin" d="M30 38 q10 8 20 0"/></svg>
+      <h3>Consideration</h3>
+      <p>Increase brand consideration for social occasions.</p>
+    </li>
+    <li class="obj" style="--i:2">
+      <svg viewBox="0 0 80 80" aria-hidden="true"><g class="clink-l"><rect x="14" y="28" width="18" height="34" rx="5" class="ink" fill="#fff" transform="rotate(-14 23 45)"/></g><g class="clink-r"><rect x="48" y="28" width="18" height="34" rx="5" class="ink" fill="#fff" transform="rotate(14 57 45)"/></g><path class="spark" d="M40 8 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z"/></svg>
+      <h3>Relevance</h3>
+      <p>Establish Absolut × Ocean Spray as a relevant choice for social gatherings.</p>
+    </li>
+  </ol>
+  <p class="aside-note" data-reveal>Our presenters walk through the KPIs for each objective.</p>
+</section>
+
+<!-- ===== 3. COMMUNICATIONS STRATEGY ===== -->
+<section id="ch-comms" class="chapter" data-chapter="comms" aria-labelledby="commsTitle">
+  <header class="chapter-head has-slides" data-reveal>
+    <div class="ch-text">
+    <p class="chapter-num">Chapter 3 · Presentation pp. 12–13</p>
+    <h2 id="commsTitle">Communications Strategy</h2>
+    <blockquote class="strategy">
+      <p><b>GET</b> Social Sippers <b>TO</b> consider the Absolut x Ocean Spray RTD Line as the perfect drink to bond with their friends <b>BY</b> reaching them when they are attending or hosting a social gathering.</p>
+    </blockquote>
+  </div>
+    <div class="slide-ref" data-slides="comms"></div>
+  </header>
+
+  <div class="timeline" id="timeline">
+    <svg class="tl-path" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path id="tlPathBg" d="M50 0 C 90 120, 10 240, 50 360 S 90 600, 50 720 S 10 900, 50 1000" class="tl-bg"/>
+      <path id="tlPath" d="M50 0 C 90 120, 10 240, 50 360 S 90 600, 50 720 S 10 900, 50 1000" class="tl-fg"/>
+    </svg>
+    <ol class="tl-stops">
+      <li class="tl-stop" data-reveal>
+        <div class="tl-icon"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="22" y="8" width="36" height="64" rx="8" class="ink" fill="#fff"/><path class="ink thin" d="M30 22 h20 M30 30 h14"/><rect x="30" y="38" width="20" height="22" rx="3" class="ink thin" fill="#F2D3DE"/><path d="M38 44 l8 5 l-8 5z" fill="#1B2A4A"/><path class="heart" d="M62 20 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4z"/></svg></div>
+        <div class="tl-copy">
+          <p class="tl-when">The week of</p>
+          <h3>Creator content</h3>
+          <p>Lauren scrolls TikTok and Instagram for hosting ideas from creators she follows. The drink shows up the way her favorite creators actually use it.</p>
+          <p class="tl-mix">Creators · 40% of media mix</p>
+        </div>
+      </li>
+      <li class="tl-stop" data-reveal>
+        <div class="tl-icon"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="ink" d="M16 44 v-6 a24 24 0 0 1 48 0 v6"/><rect x="10" y="42" width="14" height="22" rx="6" class="ink" fill="#F6D7CB"/><rect x="56" y="42" width="14" height="22" rx="6" class="ink" fill="#F6D7CB"/><g class="note-float"><path d="M40 30 v-14 l10 -3 v13" class="ink thin"/><circle cx="38" cy="31" r="3" fill="#1B2A4A"/><circle cx="48" cy="27" r="3" fill="#1B2A4A"/></g></svg></div>
+        <div class="tl-copy">
+          <p class="tl-when">The week of</p>
+          <h3>Music</h3>
+          <p>She builds the pre-game playlist, and her friends add their picks. The brand is part of the soundtrack she's already making.</p>
+          <p class="tl-mix">Audio Streaming · 25% of media mix</p>
+        </div>
+      </li>
+      <li class="tl-stop" data-reveal>
+        <div class="tl-icon"><svg viewBox="0 0 80 80" aria-hidden="true"><path class="ink" fill="#EAD9BF" d="M16 70 l5 -44 h38 l5 44 z"/><path class="ink thin" d="M30 26 q0 -14 10 -14 q10 0 10 14"/><rect x="33" y="40" width="14" height="22" rx="4" fill="#B3123B"/></svg></div>
+        <div class="tl-copy">
+          <p class="tl-when">The day of</p>
+          <h3>Shopping</h3>
+          <p>A couple of hours before everyone arrives, she orders online, or picks something up in a store on the way home.</p>
+          <p class="tl-mix">Retail · 20% &nbsp;·&nbsp; Out of Home · 15%</p>
+        </div>
+      </li>
+      <li class="tl-stop" data-reveal>
+        <div class="tl-icon"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="22" cy="30" r="8" class="ink" fill="#fff"/><circle cx="40" cy="24" r="8" class="ink" fill="#fff"/><circle cx="58" cy="30" r="8" class="ink" fill="#fff"/><path class="ink" d="M10 66 q12 -26 24 0 M28 62 q12 -30 24 0 M46 66 q12 -26 24 0"/><path class="spark" d="M40 4 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></svg></div>
+        <div class="tl-copy">
+          <p class="tl-when">Tonight</p>
+          <h3>Social gathering</h3>
+          <p>Friends arrive. Every earlier moment points here: one drink to share, and an easy way to make a great impression.</p>
+          <p class="tl-mix">Where every channel comes together</p>
+        </div>
+      </li>
+    </ol>
+    <p class="tl-after" data-reveal><span aria-hidden="true">↺</span> Afterward, Lauren shares what she found and keeps scrolling, streaming and ordering, so the loop starts again.</p>
+  </div>
+</section>
+
+<!-- ===== 4. ACTIVATION IDEAS ===== -->
+<section id="ch-activation" class="chapter chapter-intro" data-chapter="activation" aria-labelledby="actTitle">
+  <header class="chapter-head" data-reveal>
+    <p class="chapter-num">Chapter 4 · Presentation pp. 14–20</p>
+    <h2 id="actTitle">Activation Ideas</h2>
+    <p class="chapter-lede">Three moments in Lauren's night, built as proposed campaign mock-ups. Try each one. Your choices here shape your flavor match.</p>
+  </header>
+  <div class="act-jump" data-reveal>
+    <a href="#act-spotify" class="act-chip"><span class="dot spot"></span>Spotify Activation</a>
+    <a href="#act-ubereats" class="act-chip"><span class="dot uber"></span>Uber Eats Activation</a>
+    <a href="#act-creators" class="act-chip"><span class="dot creat"></span>Creators Activation</a>
+  </div>
+</section>
+
+<!-- --- 4A SPOTIFY --- -->
+<section id="act-spotify" class="chapter sub-chapter" data-chapter="spotify" aria-labelledby="spotTitle">
+  <div class="split">
+    <div class="split-copy" data-reveal>
+      <p class="chapter-num">4A · Spotify Activation · pp. 14–15</p>
+      <h2 id="spotTitle">Refresh the Pre-Game</h2>
+      <p>It's 6:30. Lauren is getting ready, and the playlist sets the tone for the whole night. <b>Pick the mood she queues up.</b></p>
+      <ul class="ticks">
+        <li><b>RapCaviar takeover</b>: a sponsored playlist moment as friends cue up the holiday pre-game.</li>
+        <li><b>Pass the Aux</b>: a hip-hop artist curates Side A. Friends add tracks and share Side B.</li>
+        <li>Make Absolut × Ocean Spray Cocktails the pre-game pick.</li>
+      </ul>
+      <div class="slide-ref inline" data-slides="spotify"></div>
+      <div class="turntable" aria-hidden="true">
+        <svg viewBox="0 0 220 160">
+          <rect x="6" y="20" width="208" height="132" rx="14" fill="#fff" class="ink"/>
+          <g class="vinyl"><circle cx="92" cy="86" r="54" fill="#1B2A4A"/><circle cx="92" cy="86" r="40" fill="none" stroke="#3A4A6B" stroke-width="1.5"/><circle cx="92" cy="86" r="28" fill="none" stroke="#3A4A6B" stroke-width="1.5"/><circle cx="92" cy="86" r="16" class="vinyl-label"/><circle cx="92" cy="86" r="3" fill="#FBF6EE"/></g>
+          <path class="ink tonearm" d="M186 36 v20 l-34 52"/><circle cx="186" cy="36" r="7" class="ink" fill="#F3EADC"/>
+          <g class="tt-notes"><path d="M170 120 v-14 l10 -3 v13" class="ink thin"/><circle cx="168" cy="121" r="3" fill="#1B2A4A"/><circle cx="178" cy="117" r="3" fill="#1B2A4A"/></g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="phone-wrap" data-reveal>
+      <p class="mock-label">Proposed campaign mock-up · simulated music-app screen · no audio</p>
+      <div class="phone phone-music" id="musicPhone">
+        <div class="ph-notch"></div>
+        <div class="ph-screen">
+          <div class="pl-header">
+            <p class="pl-kicker">Sponsored playlist · concept</p>
+            <h3>RapCaviar</h3>
+            <p class="pl-sponsor">Presented by <b>Absolut × Ocean Spray</b></p>
+          </div>
+          <p class="pl-q">Pick the pre-game mood</p>
+          <div class="pl-list" role="group" aria-label="Pre-game mood playlists">
+            <button class="pl-item" data-choice="playlist" data-option="classic" aria-pressed="false">
+              <span class="pl-art" style="--c:#B3123B"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="20" r="3" fill="#fff"/></svg></span>
+              <span class="pl-txt"><b>Throwback Anthems</b><small>Every word, every chorus</small></span><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <button class="pl-item" data-choice="playlist" data-option="curious" aria-pressed="false">
+              <span class="pl-art" style="--c:#6B4A8E"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8 l3.5 8.5 l8.5 3.5 l-8.5 3.5 l-3.5 8.5 l-3.5 -8.5 l-8.5 -3.5 l8.5 -3.5z" fill="#fff"/></svg></span>
+              <span class="pl-txt"><b>Fresh Finds</b><small>New drops before anyone else</small></span><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <button class="pl-item" data-choice="playlist" data-option="energetic" aria-pressed="false">
+              <span class="pl-art" style="--c:#E0A526"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M23 6 l-10 16 h8 l-4 12 l12 -18 h-8z" fill="#fff"/></svg></span>
+              <span class="pl-txt"><b>Pre-Game Hype</b><small>Hip-hop to get the night started</small></span><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <button class="pl-item" data-choice="playlist" data-option="relaxed" aria-pressed="false">
+              <span class="pl-art" style="--c:#C93A6B"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M26 10 a11 11 0 1 0 6 18 a9 9 0 1 1 -6 -18z" fill="#fff"/></svg></span>
+              <span class="pl-txt"><b>Golden Hour</b><small>Low-key, warm, conversational</small></span><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+          </div>
+          <div class="pass-aux">
+            <div class="pa-sides">
+              <div class="pa-side"><p class="pa-k">Side A</p><p>Curated by a hip-hop artist <small>(concept)</small></p></div>
+              <div class="pa-side pa-b"><p class="pa-k">Side B</p><ul class="pa-slots" id="auxSlots"><li>Your friends' tracks go here</li></ul></div>
+            </div>
+            <button class="btn btn-small" id="passAux" type="button">Pass the Aux <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="now-playing" id="nowPlaying" aria-live="polite">
+            <span class="np-dot" aria-hidden="true"></span><span id="npText">Nothing queued yet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- --- 4B UBER EATS --- -->
+<section id="act-ubereats" class="chapter sub-chapter" data-chapter="ubereats" aria-labelledby="uberTitle">
+  <div class="split split-rev">
+    <div class="split-copy" data-reveal>
+      <p class="chapter-num">4B · Uber Eats Activation · pp. 16–17</p>
+      <h2 id="uberTitle">One order, three moments</h2>
+      <p>It's 7:00. Friends arrive at 8. Lauren opens Uber Eats to order dinner for the group. A limited-time Absolut × Ocean Spray <b>Flavor Discovery</b> feature meets her at three connected moments.</p>
+      <ol class="stepper" id="uberStepper" aria-label="Uber Eats journey stages">
+        <li data-step="0"><button type="button"><b>01</b> Discover <small>Homepage billboard</small></button></li>
+        <li data-step="1"><button type="button"><b>02</b> Explore <small>Sponsored items</small></button></li>
+        <li data-step="2"><button type="button"><b>03</b> Reinforce <small>Post-checkout video</small></button></li>
+      </ol>
+      <div class="slide-ref inline" data-slides="ubereats"></div>
+      <p class="fineprint">Proposed conceptual executions shown as illustrative mock-ups. Not real Absolut or Uber Eats placements, and no real ordering. Alcohol advertising on Uber Eats is subject to platform approval and local regulations. Targeted to adults 21–34 where permitted.</p>
+    </div>
+
+    <div class="phone-wrap" data-reveal>
+      <p class="mock-label">Proposed campaign mock-up · simulated delivery-app screens</p>
+      <div class="phone phone-uber" id="uberPhone" data-step="0">
+        <div class="ph-notch"></div>
+        <div class="ph-screen">
+          <!-- step 0: discover -->
+          <div class="ue-screen" data-screen="0">
+            <div class="ue-top"><span class="ue-addr">Deliver now · Lauren's place</span><span class="ue-search">Search dishes, stores…</span></div>
+            <button class="ue-billboard" type="button" data-goto="1">
+              <span class="ub-k">Limited time · Flavor Discovery</span>
+              <span class="ub-t">Absolut × Ocean Spray</span>
+              <span class="ub-cans" aria-hidden="true"><i style="--c:#B3123B"></i><i style="--c:#6B4A8E"></i><i style="--c:#E0A526"></i><i style="--c:#C93A6B"></i></span>
+              <span class="ub-cta">Explore the flavors →</span>
+              <span class="ub-ad">Sponsored · 21+</span>
+            </button>
+            <p class="ue-q">Dinner for the crew: what does Lauren order?</p>
+            <div class="ue-food" role="group" aria-label="Lauren's dinner order">
+              <button data-choice="food" data-option="classic" aria-pressed="false"><span class="fi" aria-hidden="true">🍕</span><b>Pizza from her go-to spot</b></button>
+              <button data-choice="food" data-option="curious" aria-pressed="false"><span class="fi" aria-hidden="true">🌮</span><b>The new fusion taco place</b></button>
+              <button data-choice="food" data-option="energetic" aria-pressed="false"><span class="fi" aria-hidden="true">🍗</span><b>Wings &amp; sliders for everyone</b></button>
+              <button data-choice="food" data-option="relaxed" aria-pressed="false"><span class="fi" aria-hidden="true">🧀</span><b>A grazing board &amp; dessert</b></button>
+            </div>
+            <button class="btn btn-small btn-block" type="button" data-goto="1">Next: browse a licensed retailer →</button>
+          </div>
+          <!-- step 1: explore -->
+          <div class="ue-screen" data-screen="1">
+            <div class="ue-store"><span class="ue-store-logo" aria-hidden="true">CS</span><div><b>Corner Spirits &amp; Market</b><small>Fictional participating licensed alcohol retailer · 21+ ID at delivery</small></div></div>
+            <p class="ue-sec">Sponsored · Absolut × Ocean Spray</p>
+            <div class="ue-products">
+              <button type="button" class="ue-prod" data-flavor-info="cranberry" aria-expanded="false"><span class="mini-can" style="--c:#B3123B"></span><b>Cranberry</b><span class="ue-desc">The original: crisp, tart cranberry with Absolut vodka.</span></button>
+              <button type="button" class="ue-prod" data-flavor-info="grape" aria-expanded="false"><span class="mini-can" style="--c:#6B4A8E"></span><b>Cran-Grape</b><span class="ue-desc">Cranberry meets juicy grape for a deeper, rounder sip.</span></button>
+              <button type="button" class="ue-prod" data-flavor-info="pineapple" aria-expanded="false"><span class="mini-can" style="--c:#E0A526"></span><b>Cran-Pineapple</b><span class="ue-desc">Cranberry with a bright, tropical pineapple twist.</span></button>
+              <button type="button" class="ue-prod" data-flavor-info="raspberry" aria-expanded="false"><span class="mini-can" style="--c:#C93A6B"></span><b>Cran-Raspberry</b><span class="ue-desc">Cranberry and sweet raspberry, smooth and easygoing.</span></button>
+            </div>
+            <p class="ue-note">Tap a can to read about it. Mock-up only: nothing can be added to a cart.</p>
+            <button class="btn btn-small btn-block" type="button" data-goto="2" id="checkoutBtn">Place Lauren's dinner order →</button>
+          </div>
+          <!-- step 2: reinforce -->
+          <div class="ue-screen" data-screen="2">
+            <div class="ue-confirm"><span class="tick" aria-hidden="true">✓</span><div><b>Order placed</b><small id="orderSummary">Lauren's dinner is on the way</small></div></div>
+            <div class="ue-video" id="ueVideo">
+              <span class="ub-ad">Sponsored video · concept · no audio</span>
+              <div class="v-stage" aria-hidden="true">
+                <span class="v-brand v-a">ABSOLUT</span><span class="v-x">×</span><span class="v-brand v-b">OCEAN SPRAY</span>
+                <span class="v-cans"><i style="--c:#B3123B"></i><i style="--c:#6B4A8E"></i><i style="--c:#E0A526"></i><i style="--c:#C93A6B"></i></span>
+                <span class="v-line">Two brands you know. Four flavors to share.</span>
+              </div>
+              <button class="v-play" type="button" id="playVideo" aria-label="Play the post-checkout video animation">▶</button>
+            </div>
+            <div class="delivery" aria-hidden="true">
+              <svg viewBox="0 0 300 90">
+                <path class="ink thin" d="M0 80 h300"/>
+                <rect x="232" y="18" width="46" height="62" class="ink" fill="#F1E7D8"/><circle cx="270" cy="52" r="2.5" fill="#1B2A4A"/>
+                <g class="courier"><path class="ink" fill="#EAD9BF" d="M20 74 l4 -30 h34 l4 30 z"/><path class="ink thin" d="M32 44 q0 -12 9 -12 q9 0 9 12"/><rect x="34" y="52" width="14" height="14" rx="3" fill="#B3123B"/></g>
+              </svg>
+              <p class="arrive" id="arriveText">Delivery on its way…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- --- 4C CREATORS --- -->
+<section id="act-creators" class="chapter sub-chapter" data-chapter="creators" aria-labelledby="creatTitle">
+  <div class="chapter-head has-slides" data-reveal>
+    <div class="ch-text">
+    <p class="chapter-num">4C · Creators Activation · pp. 18–20</p>
+    <h2 id="creatTitle">Where influencers meet their audiences</h2>
+    <p class="chapter-lede">Earlier that week, Lauren was scrolling for ideas. Two proposed creator partnerships bring the drink into content people already share. <b>Which post would you send to the group chat?</b></p>
+  </div>
+    <div class="slide-ref" data-slides="creators"></div>
+  </div>
+  <div class="feed-filters" role="tablist" aria-label="Content style">
+    <button role="tab" aria-selected="true" data-filter="all">All</button>
+    <button role="tab" aria-selected="false" data-filter="quen">Funny &amp; food · Quenlin Blackwell</button>
+    <button role="tab" aria-selected="false" data-filter="john">Music &amp; nightlife · John Summit</button>
+  </div>
+  <p class="mock-label center">Fictional social-feed mock-ups of proposed partnerships. No creator photos, video or audio are used. Not affiliated with or endorsed by the creators or platforms.</p>
+  <div class="feed" id="feed">
+    <article class="post" data-creator="quen" data-reveal>
+      <div class="post-art art-quen1" aria-hidden="true">
+        <svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#FBEFF3"/><path class="ink" d="M40 150 h220"/><path class="ink" fill="#fff" d="M70 150 q0 -40 40 -40 h20 q40 0 40 40"/><path class="ink thin" d="M90 110 q-6 -30 18 -30 q6 -16 22 -8 q16 -8 22 8 q24 0 18 30" fill="#fff"/><rect x="200" y="96" width="22" height="54" rx="6" fill="#B3123B"/><rect x="230" y="104" width="20" height="46" rx="6" fill="#C93A6B"/><g class="laugh"><text x="40" y="60" class="svg-ha">ha</text><text x="250" y="66" class="svg-ha">HA!</text></g></svg>
+        <span class="play-badge">▶ 0:42</span>
+      </div>
+      <div class="post-body">
+        <p class="post-meta"><b>Quenlin Blackwell</b> · TikTok in-feed · concept</p>
+        <p>Feeding Starving Celebrities: the drinks round goes hilariously off-script. Absolut × Ocean Spray, naturally in the episode.</p>
+        <p class="post-tags">#funny #food #shareable</p>
+        <button class="share-btn" data-choice="share" data-option="curious" aria-pressed="false"><span aria-hidden="true">➤</span> Send to group chat</button>
+      </div>
+    </article>
+    <article class="post" data-creator="quen" data-reveal>
+      <div class="post-art" aria-hidden="true">
+        <svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#F4EDF7"/><rect x="40" y="30" width="96" height="140" rx="12" fill="#fff" class="ink"/><rect x="164" y="30" width="96" height="140" rx="12" fill="#fff" class="ink"/><path class="ink thin" d="M60 140 q28 -40 56 0 M184 140 q28 -40 56 0"/><circle cx="88" cy="90" r="14" fill="#F6D7CB" class="ink thin"/><circle cx="212" cy="90" r="14" fill="#F6D7CB" class="ink thin"/><rect x="230" y="110" width="14" height="30" rx="4" fill="#6B4A8E"/><path class="ink thin" d="M50 44 h30 M174 44 h30"/></svg>
+        <span class="play-badge">Stories</span>
+      </div>
+      <div class="post-body">
+        <p class="post-meta"><b>Quenlin Blackwell</b> · Instagram Stories &amp; Reels · concept</p>
+        <p>Behind the scenes between takes: the crew winds down with a round of cans and the moments that didn't make the edit.</p>
+        <p class="post-tags">#bts #cozy #reels</p>
+        <button class="share-btn" data-choice="share" data-option="relaxed" aria-pressed="false"><span aria-hidden="true">➤</span> Send to group chat</button>
+      </div>
+    </article>
+    <article class="post" data-creator="john" data-reveal>
+      <div class="post-art" aria-hidden="true">
+        <svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#1B2A4A"/><g class="beams"><path d="M150 0 L60 200 M150 0 L240 200 M150 0 L150 200" stroke="#E0A526" stroke-width="2" opacity=".5"/></g><rect x="90" y="120" width="120" height="40" rx="6" fill="#3A4A6B"/><circle cx="125" cy="140" r="12" fill="none" stroke="#FBF6EE" stroke-width="2"/><circle cx="175" cy="140" r="12" fill="none" stroke="#FBF6EE" stroke-width="2"/><path d="M118 100 a32 32 0 0 1 64 0" fill="none" stroke="#FBF6EE" stroke-width="3"/><rect x="226" y="104" width="18" height="44" rx="5" fill="#E0A526"/><g class="eq"><rect x="40" y="150" width="8" height="20" fill="#C93A6B"/><rect x="52" y="140" width="8" height="30" fill="#C93A6B"/><rect x="64" y="146" width="8" height="24" fill="#C93A6B"/></g></svg>
+        <span class="play-badge">▶ 0:28</span>
+      </div>
+      <div class="post-body">
+        <p class="post-meta"><b>John Summit</b> · TikTok clip · concept</p>
+        <p>GRWM before a set: headphones on, crowd-favorite can in hand, an hour until doors open.</p>
+        <p class="post-tags">#grwm #edm #nightout</p>
+        <button class="share-btn" data-choice="share" data-option="energetic" aria-pressed="false"><span aria-hidden="true">➤</span> Send to group chat</button>
+      </div>
+    </article>
+    <article class="post" data-creator="john" data-reveal>
+      <div class="post-art" aria-hidden="true">
+        <svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#FDF3DE"/><path class="ink" d="M0 160 h300"/><rect x="190" y="50" width="70" height="110" fill="#F1E7D8" class="ink"/><circle cx="246" cy="108" r="3" fill="#1B2A4A"/><path class="ink" fill="#fff" d="M70 160 v-50 q0 -20 20 -20 h10 q20 0 20 20 v50"/><circle cx="95" cy="70" r="14" fill="#fff" class="ink"/><rect x="122" y="104" width="54" height="34" rx="4" fill="#fff" class="ink"/><g><rect x="128" y="96" width="9" height="20" rx="3" fill="#B3123B"/><rect x="140" y="96" width="9" height="20" rx="3" fill="#6B4A8E"/><rect x="152" y="96" width="9" height="20" rx="3" fill="#E0A526"/><rect x="164" y="96" width="9" height="20" rx="3" fill="#C93A6B"/></g><text x="214" y="40" class="svg-ha">knock knock</text></svg>
+        <span class="play-badge">Reels</span>
+      </div>
+      <div class="post-body">
+        <p class="post-meta"><b>John Summit</b> · Instagram Reels skit · concept</p>
+        <p>Showing up to a friend's after-party with the pack everyone already loves. Works for a big night out or a chill night in.</p>
+        <p class="post-tags">#afterparty #crowdfavorite</p>
+        <button class="share-btn" data-choice="share" data-option="classic" aria-pressed="false"><span aria-hidden="true">➤</span> Send to group chat</button>
+      </div>
+    </article>
+  </div>
+  <div class="group-chat" id="groupChat" aria-live="polite" hidden>
+    <p class="gc-k">Group chat</p>
+    <p class="gc-msg">You sent a post. <span id="gcReply"></span></p>
+  </div>
+</section>
+
+<!-- ===== 5. CONCLUSION ===== -->
+<section id="ch-conclusion" class="chapter conclusion" data-chapter="conclusion" aria-labelledby="concTitle">
+  <header class="chapter-head has-slides" data-reveal>
+    <div class="ch-text">
+    <p class="chapter-num">Chapter 5 · Presentation p. 21</p>
+    <h2 id="concTitle">Conclusion</h2>
+    <p class="chapter-lede">8:00 pm. The doorbell rings. Every choice you made for Lauren tonight points to one of four flavors.</p>
+  </div>
+    <div class="slide-ref" data-slides="conclusion"></div>
+  </header>
+
+  <div class="reveal-gate" id="revealGate">
+    <p class="rg-count"><span id="rgCount">0</span> of 3 choices made</p>
+    <ul class="rg-list" id="rgList"></ul>
+    <button class="btn btn-primary btn-lg" id="revealBtn" type="button" disabled>Reveal my flavor</button>
+    <p class="fineprint">Your match is calculated from your choices in the story. Just for fun: a playful creative experience, not a scientific personality assessment.</p>
+  </div>
+
+  <div class="reveal-stage" id="revealStage" hidden>
+    <div class="cans" id="cans" aria-hidden="true"></div>
+    <div class="result" id="result" tabindex="-1" aria-live="polite"></div>
+  </div>
+
+  <div class="live-board" id="liveBoard">
+    <div class="lb-head">
+      <h3>Live audience results</h3>
+      <p class="live-status" data-live-status>Connecting to the live room…</p>
+    </div>
+    <div class="lb-totals">
+      <div><strong data-stat="joined">–</strong><span>Total joined</span></div>
+      <div><strong data-stat="online">–</strong><span>Online now</span></div>
+      <div><strong data-stat="completed">–</strong><span>Completed journeys</span></div>
+    </div>
+    <div class="bars" data-bars="flavors" aria-label="Flavor match distribution"></div>
+  </div>
+
+  <div class="vote" id="vote">
+    <h3>Which activation would you most like to bring to life?</h3>
+    <div class="vote-options" role="group" aria-label="Final activation vote">
+      <button type="button" data-vote="spotify" aria-pressed="false"><span class="dot spot"></span>Spotify Activation</button>
+      <button type="button" data-vote="ubereats" aria-pressed="false"><span class="dot uber"></span>Uber Eats Activation</button>
+      <button type="button" data-vote="creators" aria-pressed="false"><span class="dot creat"></span>Creators Activation</button>
+    </div>
+    <p class="vote-status" id="voteStatus" aria-live="polite">One vote per participant. You can change it anytime.</p>
+    <div class="bars" data-bars="votes" aria-label="Activation vote results"></div>
+    <p class="fineprint">Live audience engagement feedback from this session. Not representative consumer research.</p>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <p><b>A Night with Lauren</b> is a student companion piece for the ADV 307 Communications Strategy for Absolut × Ocean Spray RTD Cocktails, Syracuse University Newhouse (Risa · Jen · Ana · Zechen).</p>
+  <p>All platform screens are proposed campaign mock-ups. No existing commercial partnership with Spotify, Uber Eats, Quenlin Blackwell or John Summit is implied. Nothing on this site sells or delivers alcohol. For adults 21+. Please enjoy responsibly.</p>
+  <p><button class="linklike" id="resetBtn" type="button">Restart my journey on this device</button></p>
+</footer>
+</div>
+</main>
+
+<!-- ============ 21+ / CONSENT DIALOG ============ -->
+<dialog id="gate" aria-labelledby="gateTitle">
+  <form method="dialog" class="gate-card">
+    <h2 id="gateTitle">Before you step in</h2>
+    <p>This story features an alcohol brand. Please confirm you are <b>21 or older</b>.</p>
+    <ul class="gate-list">
+      <li>You'll join a shared, anonymous audience session. No name, email or location is collected.</li>
+      <li>We store an anonymous ID, whether you're connected, and, if you choose to submit them, your flavor match and activation vote.</li>
+      <li>Only combined totals are shown. Nobody can see your individual answers.</li>
+    </ul>
+    <div class="gate-actions">
+      <button class="btn btn-primary" value="yes" id="gateYes">I'm 21+, join anonymously</button>
+      <button class="btn btn-ghost" value="no" id="gateNo">I'm under 21</button>
+    </div>
+  </form>
+</dialog>
+<div class="under21" id="under21" hidden>
+  <p>Thanks for stopping by. This experience is only for adults 21 and older.</p>
+</div>
+
+<dialog id="slideViewer" class="viewer" aria-labelledby="svTitle">
+  <div class="sv-card">
+    <div class="sv-top">
+      <p id="svTitle" class="sv-title"></p>
+      <div class="sv-tools"><a id="svOpen" class="sv-open" href="#" target="_blank" rel="noopener">Open full size ↗</a><button class="sv-close" id="svClose" type="button" aria-label="Close slide viewer">✕</button></div>
+    </div>
+    <div class="sv-stage">
+      <button class="sv-nav sv-prev" id="svPrev" type="button" aria-label="Previous slide">‹</button>
+      <img id="svImg" alt="">
+      <button class="sv-nav sv-next" id="svNext" type="button" aria-label="Next slide">›</button>
+    </div>
+    <div class="sv-strip" id="svStrip" role="group" aria-label="Slides in this chapter"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/slides.js"></script>
+</body>
+</html>

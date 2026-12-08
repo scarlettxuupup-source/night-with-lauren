@@ -1,0 +1,5 @@
+.claude/
+.firebase/
+*.log
+.DS_Store
+node_modules/

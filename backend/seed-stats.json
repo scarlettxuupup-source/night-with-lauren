@@ -1,0 +1,15 @@
+{
+  "joined": 0,
+  "completed": 0,
+  "flavors": {
+    "cranberry": 0,
+    "grape": 0,
+    "pineapple": 0,
+    "raspberry": 0
+  },
+  "votes": {
+    "spotify": 0,
+    "ubereats": 0,
+    "creators": 0
+  }
+}

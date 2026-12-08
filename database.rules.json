@@ -1,0 +1,81 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "adv307-final": {
+        "stats": {
+          ".read": true,
+          "joined": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && newData.val() === data.val() + 1 && !root.child('rooms').child('adv307-final').child('participants').child(auth.uid).exists() && newData.parent().parent().child('participants').child(auth.uid).exists()"
+          },
+          "completed": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && newData.val() === data.val() + 1 && !root.child('rooms').child('adv307-final').child('results').child(auth.uid).exists() && newData.parent().parent().child('results').child(auth.uid).exists()"
+          },
+          "flavors": {
+            "$f": {
+              ".write": "auth != null",
+              ".validate": "newData.isNumber() && $f.matches(/^(cranberry|grape|pineapple|raspberry)$/) && ((newData.val() === data.val() + 1 && newData.parent().parent().parent().child('results').child(auth.uid).child('flavor').val() === $f && root.child('rooms').child('adv307-final').child('results').child(auth.uid).child('flavor').val() !== $f) || (newData.val() === data.val() - 1 && root.child('rooms').child('adv307-final').child('results').child(auth.uid).child('flavor').val() === $f && newData.parent().parent().parent().child('results').child(auth.uid).child('flavor').val() !== $f))"
+            }
+          },
+          "votes": {
+            "$a": {
+              ".write": "auth != null",
+              ".validate": "newData.isNumber() && $a.matches(/^(spotify|ubereats|creators)$/) && ((newData.val() === data.val() + 1 && newData.parent().parent().parent().child('votes').child(auth.uid).child('activation').val() === $a && root.child('rooms').child('adv307-final').child('votes').child(auth.uid).child('activation').val() !== $a) || (newData.val() === data.val() - 1 && root.child('rooms').child('adv307-final').child('votes').child(auth.uid).child('activation').val() === $a && newData.parent().parent().parent().child('votes').child(auth.uid).child('activation').val() !== $a))"
+            }
+          }
+        },
+        "presence": {
+          ".read": true,
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child('adv307-final').child('participants').child($uid).exists()",
+            "$conn": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            }
+          }
+        },
+        "participants": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && !data.exists()",
+            ".validate": "newData.isNumber() && newData.val() <= now && newData.parent().parent().child('stats').child('joined').val() === root.child('rooms').child('adv307-final').child('stats').child('joined').val() + 1"
+          }
+        },
+        "results": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('rooms').child('adv307-final').child('participants').child($uid).exists()",
+            ".validate": "newData.hasChildren(['flavor', 'updatedAt']) && ((!data.exists() && newData.parent().parent().child('stats').child('flavors').child(newData.child('flavor').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('flavors').child(newData.child('flavor').val()).val() + 1 && newData.parent().parent().child('stats').child('completed').val() === root.child('rooms').child('adv307-final').child('stats').child('completed').val() + 1) || (data.exists() && data.child('flavor').val() !== newData.child('flavor').val() && newData.parent().parent().child('stats').child('flavors').child(newData.child('flavor').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('flavors').child(newData.child('flavor').val()).val() + 1 && newData.parent().parent().child('stats').child('flavors').child(data.child('flavor').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('flavors').child(data.child('flavor').val()).val() - 1))",
+            "flavor": {
+              ".validate": "newData.isString() && newData.val().matches(/^(cranberry|grape|pineapple|raspberry)$/)"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "votes": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('rooms').child('adv307-final').child('participants').child($uid).exists()",
+            ".validate": "newData.hasChildren(['activation', 'updatedAt']) && ((!data.exists() && newData.parent().parent().child('stats').child('votes').child(newData.child('activation').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('votes').child(newData.child('activation').val()).val() + 1) || (data.exists() && data.child('activation').val() !== newData.child('activation').val() && newData.parent().parent().child('stats').child('votes').child(newData.child('activation').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('votes').child(newData.child('activation').val()).val() + 1 && newData.parent().parent().child('stats').child('votes').child(data.child('activation').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('votes').child(data.child('activation').val()).val() - 1))",
+            "activation": {
+              ".validate": "newData.isString() && newData.val().matches(/^(spotify|ubereats|creators)$/)"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
