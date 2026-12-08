@@ -7,6 +7,8 @@ Companion website for the ADV 307 final presentation (Absolut × Ocean Spray RTD
 | Participant site (share this / QR code) | https://night-with-lauren-adv307.web.app/ |
 | Presenter dashboard (open in another tab and screen-share) | https://night-with-lauren-adv307.web.app/presenter.html |
 | QR code image | `QR-code-participant-site.png` (also shown on the presenter dashboard) |
+| Backup participant site (GitHub Pages, same live room) | https://scarlettxuupup-source.github.io/night-with-lauren/ (QR: `QR-code-github-pages.png`) |
+| Backup presenter dashboard | https://scarlettxuupup-source.github.io/night-with-lauren/presenter.html |
 
 ## How it works
 
@@ -29,7 +31,7 @@ Companion website for the ADV 307 final presentation (Absolut × Ocean Spray RTD
 
 Run these from this folder; they need `firebase login` with the project owner account.
 
-Redeploy after editing files:
+Redeploy after editing files (GitHub Pages redeploys automatically on every push to `main`):
 
 ```bash
 firebase deploy --only hosting,database --project night-with-lauren-adv307
