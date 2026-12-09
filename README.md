@@ -72,7 +72,7 @@ Automated two-device test (two independent anonymous clients), 21/21 passed:
 
 Browser check on https://night-with-lauren-adv307.web.app:
 - the 21+ join counts 1
-- choices → Cran-Grape reveal → submit → vote
+- choices → flavor reveal → submit → vote
 - the presenter dashboard updated live (2 joined / 2 online / 2 completed, 50/50 bars) while a second device was connected
 - refresh kept the count at 2
 - the vote change showed up immediately

@@ -17,7 +17,7 @@
           "flavors": {
             "$f": {
               ".write": "auth != null",
-              ".validate": "newData.isNumber() && $f.matches(/^(cranberry|grape|pineapple|raspberry)$/) && ((newData.val() === data.val() + 1 && newData.parent().parent().parent().child('results').child(auth.uid).child('flavor').val() === $f && root.child('rooms').child('adv307-final').child('results').child(auth.uid).child('flavor').val() !== $f) || (newData.val() === data.val() - 1 && root.child('rooms').child('adv307-final').child('results').child(auth.uid).child('flavor').val() === $f && newData.parent().parent().parent().child('results').child(auth.uid).child('flavor').val() !== $f))"
+              ".validate": "newData.isNumber() && $f.matches(/^(cranberry|pomegranate|apple|cherry)$/) && ((newData.val() === data.val() + 1 && newData.parent().parent().parent().child('results').child(auth.uid).child('flavor').val() === $f && root.child('rooms').child('adv307-final').child('results').child(auth.uid).child('flavor').val() !== $f) || (newData.val() === data.val() - 1 && root.child('rooms').child('adv307-final').child('results').child(auth.uid).child('flavor').val() === $f && newData.parent().parent().parent().child('results').child(auth.uid).child('flavor').val() !== $f))"
             }
           },
           "votes": {
@@ -49,7 +49,7 @@
             ".write": "auth != null && auth.uid === $uid && newData.exists() && root.child('rooms').child('adv307-final').child('participants').child($uid).exists()",
             ".validate": "newData.hasChildren(['flavor', 'updatedAt']) && ((!data.exists() && newData.parent().parent().child('stats').child('flavors').child(newData.child('flavor').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('flavors').child(newData.child('flavor').val()).val() + 1 && newData.parent().parent().child('stats').child('completed').val() === root.child('rooms').child('adv307-final').child('stats').child('completed').val() + 1) || (data.exists() && data.child('flavor').val() !== newData.child('flavor').val() && newData.parent().parent().child('stats').child('flavors').child(newData.child('flavor').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('flavors').child(newData.child('flavor').val()).val() + 1 && newData.parent().parent().child('stats').child('flavors').child(data.child('flavor').val()).val() === root.child('rooms').child('adv307-final').child('stats').child('flavors').child(data.child('flavor').val()).val() - 1))",
             "flavor": {
-              ".validate": "newData.isString() && newData.val().matches(/^(cranberry|grape|pineapple|raspberry)$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^(cranberry|pomegranate|apple|cherry)$/)"
             },
             "updatedAt": {
               ".validate": "newData.isNumber() && newData.val() <= now"

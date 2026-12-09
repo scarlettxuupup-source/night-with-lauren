@@ -83,7 +83,7 @@
   import { PARTICIPANT_URL } from "./js/config.js";
   const url = PARTICIPANT_URL || location.origin + "/";
   document.getElementById("joinUrl").textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const F = [["cranberry","Cranberry · The Classic Connector","#B3123B"],["grape","Cran-Grape · The Curious Explorer","#6B4A8E"],["pineapple","Cran-Pineapple · The Energy Starter","#E0A526"],["raspberry","Cran-Raspberry · The Cozy Host","#C93A6B"]];
+  const F = [["cranberry","Cranberry · The Classic Connector","#D7232F"],["pomegranate","Cran-Pomegranate · The Curious Explorer","#7B1D4F"],["apple","Cran-Apple · The Energy Starter","#4FA83D"],["cherry","Cran-Cherry · The Cozy Host","#A2236E"]];
   const V = [["spotify","Spotify Activation","#1DB954"],["ubereats","Uber Eats Activation","#1B2A4A"],["creators","Creators Activation","#C93A6B"]];
   function build(id, rows) { document.getElementById(id).innerHTML = rows.map(([k, n, c]) => `<div class="bar" data-k="${k}"><div class="bar-top"><span>${n}</span><span><b>–</b></span></div><div class="track"><div class="fill" style="--c:${c}"></div></div></div>`).join(""); }
   build("flavors", F); build("votes", V);

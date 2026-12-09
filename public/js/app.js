@@ -4,18 +4,19 @@ import { initLive, onLive, join, submitResult, submitVote, readMine, isReady } f
 const DIMS = ["classic", "curious", "energetic", "relaxed"];
 const DIM_LABEL = { classic: "Classic & familiar", curious: "Curious & adventurous", energetic: "Energetic & outgoing", relaxed: "Relaxed & thoughtful" };
 const DIM_COLOR = { classic: "#B3123B", curious: "#6B4A8E", energetic: "#E0A526", relaxed: "#C93A6B" };
-const DIM_TO_FLAVOR = { classic: "cranberry", curious: "grape", energetic: "pineapple", relaxed: "raspberry" };
+const DIM_TO_FLAVOR = { classic: "cranberry", curious: "pomegranate", energetic: "apple", relaxed: "cherry" };
 const FLAVORS = {
-  cranberry: { dim: "classic", name: "Cranberry", lines: ["", "Cranberry"], persona: "The Classic Connector", color: "#B3123B", tint: "#F7DCE2",
+  cranberry: { dim: "classic", name: "Cranberry", full: "Absolut Vodka Cranberry", persona: "The Classic Connector", color: "#D7232F", tint: "#FBD9DD",
     blurb: "You're the friend who knows what everyone loves. You bring the familiar favorite, done right, and it brings people together." },
-  grape: { dim: "curious", name: "Cran-Grape", lines: ["Cran-", "Grape"], persona: "The Curious Explorer", color: "#6B4A8E", tint: "#E9E1F1",
+  pomegranate: { dim: "curious", name: "Cran-Pomegranate", full: "Absolut Vodka Cran-Pomegranate", persona: "The Curious Explorer", color: "#7B1D4F", tint: "#F1D7E4",
     blurb: "You find the new thing first and love it most when your friends try it with you. Your taste is the discovery." },
-  pineapple: { dim: "energetic", name: "Cran-Pineapple", lines: ["Cran-", "Pineapple"], persona: "The Energy Starter", color: "#E0A526", tint: "#FBEFD2",
+  apple: { dim: "energetic", name: "Cran-Apple", full: "Absolut Vodka Cran-Apple", persona: "The Energy Starter", color: "#4FA83D", tint: "#E2F3D8",
     blurb: "You turn a few friends into a whole night. You're bright, upbeat, and ready the second the playlist drops." },
-  raspberry: { dim: "relaxed", name: "Cran-Raspberry", lines: ["Cran-", "Raspberry"], persona: "The Cozy Host", color: "#C93A6B", tint: "#F8DDE7",
+  cherry: { dim: "relaxed", name: "Cran-Cherry", full: "Absolut Vodka Cran-Cherry", persona: "The Cozy Host", color: "#A2236E", tint: "#F6D8E8",
     blurb: "You make people feel at home. Good snacks, soft lighting and real conversation make your nights feel easy." },
 };
-const FLAVOR_ORDER = ["cranberry", "grape", "pineapple", "raspberry"];
+const FLAVOR_ORDER = ["cranberry", "pomegranate", "apple", "cherry"];
+const REVEAL_ORDER = ["cherry", "apple", "cranberry", "pomegranate"];
 const ACTIVATIONS = { spotify: { name: "Spotify Activation", color: "#1DB954" }, ubereats: { name: "Uber Eats Activation", color: "#1B2A4A" }, creators: { name: "Creators Activation", color: "#C93A6B" } };
 
 // Five meaningful choices across the story. Each option adds points to playful dimensions.
@@ -58,7 +59,15 @@ const MIN_CHOICES = 3;
 const KEY = "anwl-journey-v1";
 const blank = () => ({ consent: false, choices: {}, seq: 0, explored: [], seen: [], done: [], revealed: null, submitted: null, vote: null, voteSent: null, uberStep: 0 });
 let S = load();
-function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return blank(); } }
+function load() {
+  try {
+    const s = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {});
+    // Drop flavor keys saved by an older version of the site.
+    if (s.submitted && !FLAVORS[s.submitted]) s.submitted = null;
+    if (s.revealed && !FLAVORS[s.revealed]) s.revealed = null;
+    return s;
+  } catch { return blank(); }
+}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, r = document) => r.querySelector(s);
@@ -361,18 +370,9 @@ function renderGate() {
   else if (!S.revealed) btn.textContent = "Reveal my flavor";
   else btn.textContent = S.revealed === computeMatch().flavor ? "Replay the reveal" : "Update my flavor";
 }
-function canSVG(key) {
+function canIMG(key) {
   const f = FLAVORS[key];
-  return `<svg viewBox="0 0 100 196" role="img" aria-label="${esc(f.name)} can">
-    <ellipse cx="50" cy="14" rx="36" ry="8" fill="#DCD6CC" stroke="#1B2A4A" stroke-width="3"/>
-    <path d="M14 14 V172 Q14 184 50 184 Q86 184 86 172 V14" fill="${f.color}" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round"/>
-    <rect x="15.5" y="68" width="69" height="62" fill="#FFFDF9"/><path d="M14 68 H86 M14 130 H86" stroke="#1B2A4A" stroke-width="2"/>
-    <text x="50" y="42" text-anchor="middle" class="can-label">ABSOLUT</text><text x="50" y="56" text-anchor="middle" class="can-label">× OCEAN SPRAY</text>
-    <text x="50" y="${f.lines[0] ? 95 : 104}" text-anchor="middle" class="can-name">${esc(f.lines[0])}</text><text x="50" y="${f.lines[0] ? 113 : 104}" text-anchor="middle" class="can-name">${f.lines[0] ? esc(f.lines[1]) : ""}</text>
-    ${f.lines[0] ? "" : `<text x="50" y="104" text-anchor="middle" class="can-name">${esc(f.lines[1])}</text>`}
-    <path d="M24 24 V160" stroke="rgba(255,255,255,.32)" stroke-width="6" stroke-linecap="round"/>
-    <text x="50" y="158" text-anchor="middle" class="can-label">VODKA COCKTAIL</text>
-  </svg>`;
+  return `<img src="img/can-${key}.png" alt="${esc(f.full)} sparkling can" draggable="false">`;
 }
 const wait = (ms) => new Promise((r) => setTimeout(r, RM ? 0 : ms));
 let revealing = false;
@@ -383,7 +383,7 @@ async function reveal(animate) {
   revealing = true;
   const stage = $("#revealStage"), cans = $("#cans"), result = $("#result");
   stage.hidden = false; result.innerHTML = ""; cans.className = "cans";
-  cans.innerHTML = FLAVOR_ORDER.map((k) => `<div class="can" data-f="${k}">${canSVG(k)}</div>`).join("");
+  cans.innerHTML = REVEAL_ORDER.map((k) => `<div class="can" data-f="${k}">${canIMG(k)}</div>`).join("");
   const els = $$(".can", cans);
   if (animate) {
     stage.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" });
@@ -421,6 +421,7 @@ function renderResult(m) {
       <p class="rc-note">Just for fun: a playful creative experience, not a scientific personality assessment. Change any choice above and your match updates.</p>
     </div>
     <div class="journey-card" aria-label="Your journey card">
+      <img class="jc-can" src="img/can-${m.flavor}.png" alt="" aria-hidden="true">
       <p class="jc-k">Social Sipper Journey Card</p>
       <p class="jc-title">${esc(f.persona)}</p>
       <p class="jc-sub">Matched flavor: <b>${esc(f.name)}</b></p>

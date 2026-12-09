@@ -75,7 +75,7 @@ function normalizeStats(s) {
   const f = s.flavors || {}, v = s.votes || {};
   return {
     joined: num(s.joined), completed: num(s.completed),
-    flavors: { cranberry: num(f.cranberry), grape: num(f.grape), pineapple: num(f.pineapple), raspberry: num(f.raspberry) },
+    flavors: { cranberry: num(f.cranberry), pomegranate: num(f.pomegranate), apple: num(f.apple), cherry: num(f.cherry) },
     votes: { spotify: num(v.spotify), ubereats: num(v.ubereats), creators: num(v.creators) },
   };
 }
